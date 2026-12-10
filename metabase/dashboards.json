@@ -1,0 +1,695 @@
+﻿[
+    {
+        "id":  2,
+        "name":  "01. Продажи товаров",
+        "description":  "Анализ выручки, количества продаж и популярности товаров",
+        "parameters":  [
+
+                       ],
+        "tabs":  [
+
+                 ],
+        "dashcards":  [
+                          {
+                              "id":  35,
+                              "card_id":  38,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  0,
+                              "size_x":  9,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  36,
+                              "card_id":  39,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  9,
+                              "size_x":  9,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  37,
+                              "card_id":  40,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  18,
+                              "size_x":  6,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  38,
+                              "card_id":  41,
+                              "dashboard_tab_id":  null,
+                              "row":  3,
+                              "col":  0,
+                              "size_x":  12,
+                              "size_y":  8,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  39,
+                              "card_id":  42,
+                              "dashboard_tab_id":  null,
+                              "row":  3,
+                              "col":  12,
+                              "size_x":  12,
+                              "size_y":  8,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  40,
+                              "card_id":  43,
+                              "dashboard_tab_id":  null,
+                              "row":  11,
+                              "col":  0,
+                              "size_x":  24,
+                              "size_y":  9,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          }
+                      ]
+    },
+    {
+        "id":  3,
+        "name":  "02. Покупательское поведение",
+        "description":  "Анализ клиентской базы, покупательской активности и географии клиентов.",
+        "parameters":  [
+
+                       ],
+        "tabs":  [
+
+                 ],
+        "dashcards":  [
+                          {
+                              "id":  41,
+                              "card_id":  44,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  0,
+                              "size_x":  8,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  42,
+                              "card_id":  45,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  8,
+                              "size_x":  7,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  43,
+                              "card_id":  46,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  15,
+                              "size_x":  9,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  44,
+                              "card_id":  47,
+                              "dashboard_tab_id":  null,
+                              "row":  3,
+                              "col":  0,
+                              "size_x":  12,
+                              "size_y":  8,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  45,
+                              "card_id":  48,
+                              "dashboard_tab_id":  null,
+                              "row":  3,
+                              "col":  12,
+                              "size_x":  12,
+                              "size_y":  8,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  46,
+                              "card_id":  49,
+                              "dashboard_tab_id":  null,
+                              "row":  11,
+                              "col":  0,
+                              "size_x":  24,
+                              "size_y":  9,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          }
+                      ]
+    },
+    {
+        "id":  4,
+        "name":  "03. Динамика продаж",
+        "description":  "Анализ сезонности, месячных и годовых показателей продаж.",
+        "parameters":  [
+
+                       ],
+        "tabs":  [
+
+                 ],
+        "dashcards":  [
+                          {
+                              "id":  47,
+                              "card_id":  50,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  0,
+                              "size_x":  8,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  48,
+                              "card_id":  51,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  8,
+                              "size_x":  7,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  49,
+                              "card_id":  52,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  15,
+                              "size_x":  9,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  50,
+                              "card_id":  53,
+                              "dashboard_tab_id":  null,
+                              "row":  3,
+                              "col":  0,
+                              "size_x":  24,
+                              "size_y":  6,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  51,
+                              "card_id":  54,
+                              "dashboard_tab_id":  null,
+                              "row":  9,
+                              "col":  0,
+                              "size_x":  12,
+                              "size_y":  7,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  52,
+                              "card_id":  55,
+                              "dashboard_tab_id":  null,
+                              "row":  9,
+                              "col":  12,
+                              "size_x":  12,
+                              "size_y":  7,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          }
+                      ]
+    },
+    {
+        "id":  5,
+        "name":  "04. Эффективность магазинов",
+        "description":  "Анализ выручки, географии продаж и эффективности торговых точек.",
+        "parameters":  [
+
+                       ],
+        "tabs":  [
+
+                 ],
+        "dashcards":  [
+                          {
+                              "id":  53,
+                              "card_id":  56,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  0,
+                              "size_x":  8,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  54,
+                              "card_id":  57,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  8,
+                              "size_x":  8,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  55,
+                              "card_id":  58,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  16,
+                              "size_x":  8,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  56,
+                              "card_id":  59,
+                              "dashboard_tab_id":  null,
+                              "row":  3,
+                              "col":  0,
+                              "size_x":  12,
+                              "size_y":  6,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  57,
+                              "card_id":  60,
+                              "dashboard_tab_id":  null,
+                              "row":  3,
+                              "col":  12,
+                              "size_x":  12,
+                              "size_y":  6,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  58,
+                              "card_id":  61,
+                              "dashboard_tab_id":  null,
+                              "row":  9,
+                              "col":  0,
+                              "size_x":  24,
+                              "size_y":  7,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  59,
+                              "card_id":  62,
+                              "dashboard_tab_id":  null,
+                              "row":  16,
+                              "col":  0,
+                              "size_x":  24,
+                              "size_y":  6,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          }
+                      ]
+    },
+    {
+        "id":  6,
+        "name":  "05. Анализ поставщиков",
+        "description":  null,
+        "parameters":  [
+
+                       ],
+        "tabs":  [
+
+                 ],
+        "dashcards":  [
+                          {
+                              "id":  60,
+                              "card_id":  63,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  0,
+                              "size_x":  8,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  61,
+                              "card_id":  64,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  8,
+                              "size_x":  8,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  62,
+                              "card_id":  65,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  16,
+                              "size_x":  8,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  63,
+                              "card_id":  66,
+                              "dashboard_tab_id":  null,
+                              "row":  3,
+                              "col":  0,
+                              "size_x":  12,
+                              "size_y":  8,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  64,
+                              "card_id":  67,
+                              "dashboard_tab_id":  null,
+                              "row":  3,
+                              "col":  12,
+                              "size_x":  12,
+                              "size_y":  8,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  65,
+                              "card_id":  68,
+                              "dashboard_tab_id":  null,
+                              "row":  11,
+                              "col":  0,
+                              "size_x":  24,
+                              "size_y":  6,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          }
+                      ]
+    },
+    {
+        "id":  7,
+        "name":  "06. Качество продукции",
+        "description":  "Анализ рейтингов, отзывов и взаимосвязи качества продукции с объёмом продаж.",
+        "parameters":  [
+
+                       ],
+        "tabs":  [
+
+                 ],
+        "dashcards":  [
+                          {
+                              "id":  66,
+                              "card_id":  69,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  0,
+                              "size_x":  9,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  67,
+                              "card_id":  70,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  9,
+                              "size_x":  8,
+                              "size_y":  3,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  68,
+                              "card_id":  71,
+                              "dashboard_tab_id":  null,
+                              "row":  0,
+                              "col":  17,
+                              "size_x":  7,
+                              "size_y":  3,
+                              "visualization_settings":  {
+                                                             "column_settings":  {
+                                                                                     "[\"name\",\"Корреляция Пирсона\"]":  {
+                                                                                                                               "decimals":  6
+                                                                                                                           }
+                                                                                 }
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  69,
+                              "card_id":  72,
+                              "dashboard_tab_id":  null,
+                              "row":  3,
+                              "col":  0,
+                              "size_x":  12,
+                              "size_y":  9,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  70,
+                              "card_id":  73,
+                              "dashboard_tab_id":  null,
+                              "row":  3,
+                              "col":  12,
+                              "size_x":  12,
+                              "size_y":  9,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  71,
+                              "card_id":  74,
+                              "dashboard_tab_id":  null,
+                              "row":  12,
+                              "col":  0,
+                              "size_x":  12,
+                              "size_y":  7,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  72,
+                              "card_id":  75,
+                              "dashboard_tab_id":  null,
+                              "row":  12,
+                              "col":  12,
+                              "size_x":  12,
+                              "size_y":  7,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  73,
+                              "card_id":  76,
+                              "dashboard_tab_id":  null,
+                              "row":  19,
+                              "col":  0,
+                              "size_x":  24,
+                              "size_y":  5,
+                              "visualization_settings":  {
+
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          },
+                          {
+                              "id":  74,
+                              "card_id":  null,
+                              "dashboard_tab_id":  null,
+                              "row":  24,
+                              "col":  0,
+                              "size_x":  24,
+                              "size_y":  4,
+                              "visualization_settings":  {
+                                                             "virtual_card":  {
+                                                                                  "name":  null,
+                                                                                  "dataset_query":  {
+
+                                                                                                    },
+                                                                                  "display":  "text",
+                                                                                  "visualization_settings":  {
+
+                                                                                                             },
+                                                                                  "archived":  false
+                                                                              },
+                                                             "text":  "Результаты корреляционного анализа\n\n- Коэффициент корреляции Пирсона между рейтингом товара и количеством проданных единиц составляет 0,001005\n- Полученное значение близко к нулю, что свидетельствует о практически полном отсутствии линейной связи между исследуемыми показателями в данном наборе данных.\n- Это может быть обусловлено синтетическим характером исходных данных."
+                                                         },
+                              "parameter_mappings":  [
+
+                                                     ]
+                          }
+                      ]
+    }
+]

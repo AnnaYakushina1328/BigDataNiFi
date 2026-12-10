@@ -1,0 +1,1067 @@
+﻿[
+    {
+        "id":  38,
+        "name":  "Общая выручка",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    ROUND(SUM(revenue), 2) AS \"Общая выручка\"\nFROM analytics.sales;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  39,
+        "name":  "Продано товаров",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    SUM(quantity) AS \"Продано товаров\"\nFROM analytics.sales;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  40,
+        "name":  "Количество продаж",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    COUNT(*) AS \"Количество продаж\"\nFROM analytics.sales;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  41,
+        "name":  "Топ-10 товаров по объёму продаж",
+        "description":  null,
+        "display":  "row",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    CONCAT(\n        product_name, \u0027 | \u0027,\n        product_category, \u0027 | \u0027,\n        product_brand\n    ) AS \"Товар\",\n    units_sold AS \"Продано единиц\"\nFROM analytics.mart_products\nORDER BY units_sold DESC,\n         product_name,\n         product_category,\n         product_brand\nLIMIT 10;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "graph.dimensions":  [
+                                                                "Товар"
+                                                            ],
+                                       "graph.metrics":  [
+                                                             "Продано единиц"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  42,
+        "name":  "Структура выручки по категориям",
+        "description":  null,
+        "display":  "pie",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    product_category AS \"Категория\",\n    SUM(revenue) AS \"Выручка\"\nFROM analytics.mart_products\nGROUP BY product_category\nORDER BY SUM(revenue) DESC;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  43,
+        "name":  "Рейтинги и отзывы товаров",
+        "description":  null,
+        "display":  "table",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    product_name AS \"Товар\",\n    product_category AS \"Категория\",\n    product_brand AS \"Бренд\",\n    avg_rating AS \"Средний рейтинг\",\n    total_reviews AS \"Количество отзывов\"\nFROM analytics.mart_products\nORDER BY avg_rating DESC,\n         total_reviews DESC;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "table.column_formatting":  [
+                                                                       {
+                                                                           "columns":  [
+                                                                                           "Средний рейтинг"
+                                                                                       ],
+                                                                           "type":  "range",
+                                                                           "colors":  [
+                                                                                          "hsla(358, 71%, 62%, 1)",
+                                                                                          "#F9CF48",
+                                                                                          "#84BB4C"
+                                                                                      ],
+                                                                           "min_type":  "custom",
+                                                                           "max_type":  "custom",
+                                                                           "min_value":  3,
+                                                                           "max_value":  5
+                                                                       }
+                                                                   ],
+                                       "table.pivot_column":  "Категория",
+                                       "table.cell_column":  "Средний рейтинг"
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  44,
+        "name":  "Количество клиентов",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT COUNT(DISTINCT customer_email) AS \"Клиентов\"\nFROM analytics.sales;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  45,
+        "name":  "Средний чек",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT ROUND(AVG(revenue), 2) AS \"Средний чек\"\nFROM analytics.sales;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  46,
+        "name":  "Количество стран",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT COUNT(DISTINCT customer_country) AS \"Стран\"\nFROM analytics.sales;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  47,
+        "name":  "Топ-10 клиентов по сумме покупок",
+        "description":  null,
+        "display":  "row",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    customer_name AS \"Клиент\",\n    revenue AS \"Сумма покупок\"\nFROM analytics.mart_customers\nORDER BY revenue DESC, customer_email\nLIMIT 10;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "graph.dimensions":  [
+                                                                "Клиент"
+                                                            ],
+                                       "graph.metrics":  [
+                                                             "Сумма покупок"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  48,
+        "name":  "Распределение клиентов по странам",
+        "description":  null,
+        "display":  "map",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    customer_country AS \"Страна\",\n    COUNT(*) AS \"Количество клиентов\"\nFROM analytics.mart_customers\nGROUP BY customer_country\nORDER BY COUNT(*) DESC;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "map.region":  "world_countries",
+                                       "map.colors":  [
+                                                          "rgb(235, 227, 242)",
+                                                          "rgb(204, 187, 219)",
+                                                          "rgb(173, 147, 196)",
+                                                          "rgb(142, 107, 172)",
+                                                          "hsl(272.20000000000005, 37.6%, 37.1%)"
+                                                      ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  49,
+        "name":  "Средний чек каждого клиента",
+        "description":  null,
+        "display":  "table",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    customer_name AS \"Клиент\",\n    customer_email AS \"Email\",\n    customer_country AS \"Страна\",\n    sales_count AS \"Покупок\",\n    revenue AS \"Сумма покупок\",\n    avg_check AS \"Средний чек\"\nFROM analytics.mart_customers\nORDER BY avg_check DESC;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "table.column_formatting":  [
+                                                                       {
+                                                                           "columns":  [
+                                                                                           "Средний чек"
+                                                                                       ],
+                                                                           "type":  "range",
+                                                                           "colors":  [
+                                                                                          "hsla(358, 71%, 62%, 1)",
+                                                                                          "#F9CF48",
+                                                                                          "#84BB4C"
+                                                                                      ],
+                                                                           "min_type":  null,
+                                                                           "max_type":  null,
+                                                                           "min_value":  0,
+                                                                           "max_value":  100
+                                                                       }
+                                                                   ],
+                                       "table.pivot_column":  "Покупок",
+                                       "table.cell_column":  "Сумма покупок"
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  50,
+        "name":  "Годовая выручка",
+        "description":  null,
+        "display":  "table",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    EXTRACT(YEAR FROM period)::int AS \"Год\",\n    revenue AS \"Годовая выручка\"\nFROM analytics.mart_time\nWHERE period_type = \u0027year\u0027\nORDER BY period;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "table.pivot_column":  "Год",
+                                       "table.cell_column":  "Годовая выручка"
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  51,
+        "name":  "Средний размер заказа",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT ROUND(AVG(quantity), 2) AS \"Товаров в заказе\"\nFROM analytics.sales;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  52,
+        "name":  "Лучший месяц по выручке",
+        "description":  null,
+        "display":  "table",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    TO_CHAR(period, \u0027MM.YYYY\u0027) AS \"Месяц\",\n    revenue AS \"Выручка\"\nFROM analytics.mart_time\nWHERE period_type = \u0027month\u0027\nORDER BY revenue DESC\nLIMIT 1;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "table.pivot_column":  "Месяц",
+                                       "table.cell_column":  "Выручка"
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  53,
+        "name":  "Динамика выручки по месяцам",
+        "description":  null,
+        "display":  "line",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    period AS \"Месяц\",\n    revenue AS \"Выручка\"\nFROM analytics.mart_time\nWHERE period_type = \u0027month\u0027\nORDER BY period;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "graph.show_values":  true,
+                                       "graph.x_axis.scale":  "timeseries",
+                                       "graph.dimensions":  [
+                                                                "Месяц"
+                                                            ],
+                                       "graph.metrics":  [
+                                                             "Выручка"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  54,
+        "name":  "Сравнение выручки с предыдущим месяцем",
+        "description":  null,
+        "display":  "bar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "WITH monthly AS (\n    SELECT\n        period,\n        revenue,\n        LAG(revenue) OVER (\n            ORDER BY period\n        ) AS previous_revenue\n    FROM analytics.mart_time\n    WHERE period_type = \u0027month\u0027\n)\nSELECT\n    period AS \"Месяц\",\n    revenue AS \"Текущий месяц\",\n    previous_revenue AS \"Предыдущий месяц\"\nFROM monthly\nORDER BY period;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "graph.x_axis.scale":  "timeseries",
+                                       "graph.dimensions":  [
+                                                                "Месяц"
+                                                            ],
+                                       "graph.metrics":  [
+                                                             "Текущий месяц",
+                                                             "Предыдущий месяц"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  55,
+        "name":  "Средний размер заказа по месяцам",
+        "description":  null,
+        "display":  "line",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    period AS \"Месяц\",\n    avg_order_size AS \"Среднее количество товаров\"\nFROM analytics.mart_time\nWHERE period_type = \u0027month\u0027\nORDER BY period;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "graph.x_axis.scale":  "timeseries",
+                                       "graph.dimensions":  [
+                                                                "Месяц"
+                                                            ],
+                                       "graph.metrics":  [
+                                                             "Среднее количество товаров"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  56,
+        "name":  "Количество магазинов",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT COUNT(*) AS \"Количество магазинов\"\nFROM analytics.mart_stores;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  57,
+        "name":  "География магазинов",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    COUNT(DISTINCT store_country) AS \"Количество стран\"\nFROM analytics.mart_stores;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  58,
+        "name":  "Средний чек по сети",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    ROUND(AVG(revenue), 2) AS \"Средний чек\"\nFROM analytics.sales;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  59,
+        "name":  "Топ-5 магазинов по выручке",
+        "description":  null,
+        "display":  "row",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    CONCAT(\n        store_name, \u0027 | \u0027,\n        store_city, \u0027 | \u0027,\n        store_country\n    ) AS \"Магазин\",\n    revenue AS \"Выручка\"\nFROM analytics.mart_stores\nORDER BY revenue DESC\nLIMIT 5;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "graph.dimensions":  [
+                                                                "Магазин"
+                                                            ],
+                                       "graph.metrics":  [
+                                                             "Выручка"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  60,
+        "name":  "Распределение продаж по странам",
+        "description":  null,
+        "display":  "map",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    store_country AS \"Страна\",\n    SUM(revenue) AS \"Выручка\",\n    SUM(units_sold) AS \"Продано товаров\"\nFROM analytics.mart_stores\nGROUP BY store_country\nORDER BY SUM(revenue) DESC;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "map.region":  "world_countries",
+                                       "map.dimension":  "Страна",
+                                       "map.metric":  "Выручка",
+                                       "map.colors":  [
+                                                          "rgb(252, 218, 218)",
+                                                          "rgb(246, 169, 169)",
+                                                          "rgb(241, 120, 120)",
+                                                          "rgb(236, 71, 71)",
+                                                          "hsl(0, 82.9%, 43.2%)"
+                                                      ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  61,
+        "name":  "Продажи по городам",
+        "description":  null,
+        "display":  "table",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    store_country AS \"Страна\",\n    store_city AS \"Город\",\n    SUM(sales_count) AS \"Продаж\",\n    SUM(units_sold) AS \"Товаров\",\n    SUM(revenue) AS \"Выручка\"\nFROM analytics.mart_stores\nGROUP BY store_country, store_city\nORDER BY SUM(revenue) DESC;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "table.column_formatting":  [
+                                                                       {
+                                                                           "columns":  [
+                                                                                           "Выручка"
+                                                                                       ],
+                                                                           "type":  "range",
+                                                                           "colors":  [
+                                                                                          "hsla(358, 71%, 62%, 1)",
+                                                                                          "#FFFFFF",
+                                                                                          "#84BB4C"
+                                                                                      ],
+                                                                           "min_type":  null,
+                                                                           "max_type":  null,
+                                                                           "min_value":  0,
+                                                                           "max_value":  100
+                                                                       }
+                                                                   ],
+                                       "table.pivot_column":  "Выручка",
+                                       "table.cell_column":  "Продаж"
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  62,
+        "name":  "Средний чек каждого магазина",
+        "description":  null,
+        "display":  "table",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    store_name AS \"Магазин\",\n    store_city AS \"Город\",\n    store_country AS \"Страна\",\n    sales_count AS \"Продаж\",\n    revenue AS \"Выручка\",\n    avg_check AS \"Средний чек\"\nFROM analytics.mart_stores\nORDER BY avg_check DESC;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "table.column_formatting":  [
+                                                                       {
+                                                                           "columns":  [
+
+                                                                                       ],
+                                                                           "type":  "range",
+                                                                           "colors":  [
+                                                                                          "white",
+                                                                                          "#88BF4D"
+                                                                                      ],
+                                                                           "min_type":  null,
+                                                                           "max_type":  null,
+                                                                           "min_value":  0,
+                                                                           "max_value":  100
+                                                                       }
+                                                                   ],
+                                       "table.pivot_column":  "Выручка",
+                                       "table.cell_column":  "Продаж"
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  63,
+        "name":  "Количество групп поставщиков",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT COUNT(*) AS \"Количество групп поставщиков\"\nFROM analytics.mart_suppliers;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  64,
+        "name":  "Количество стран поставщиков",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    COUNT(DISTINCT supplier_country) AS \"Количество стран\"\nFROM analytics.mart_suppliers;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  65,
+        "name":  "Средняя цена товара",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    ROUND(AVG(product_price), 2) AS \"Средняя цена товара\"\nFROM analytics.sales;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  66,
+        "name":  "Топ-5 поставщиков по выручке",
+        "description":  null,
+        "display":  "row",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    CONCAT(\n        supplier_name, \u0027 | \u0027,\n        supplier_country\n    ) AS \"Поставщик\",\n    revenue AS \"Выручка\"\nFROM analytics.mart_suppliers\nORDER BY revenue DESC\nLIMIT 5;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "graph.dimensions":  [
+                                                                "Поставщик"
+                                                            ],
+                                       "graph.metrics":  [
+                                                             "Выручка"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  67,
+        "name":  "Распределение продаж по странам поставщиков",
+        "description":  null,
+        "display":  "map",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    supplier_country AS \"Страна\",\n    SUM(revenue) AS \"Выручка\",\n    SUM(units_sold) AS \"Продано товаров\"\nFROM analytics.mart_suppliers\nGROUP BY supplier_country\nORDER BY SUM(revenue) DESC;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "map.region":  "world_countries",
+                                       "map.metric":  "Выручка",
+                                       "map.dimension":  "Страна"
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  68,
+        "name":  "Средняя цена товаров каждого поставщика",
+        "description":  null,
+        "display":  "table",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    supplier_name AS \"Поставщик\",\n    supplier_country AS \"Страна\",\n    sales_count AS \"Продаж\",\n    units_sold AS \"Товаров\",\n    avg_product_price AS \"Средняя цена товара\",\n    revenue AS \"Выручка\"\nFROM analytics.mart_suppliers\nORDER BY avg_product_price DESC;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "table.column_formatting":  [
+                                                                       {
+                                                                           "columns":  [
+                                                                                           "Средняя цена товара"
+                                                                                       ],
+                                                                           "type":  "range",
+                                                                           "colors":  [
+                                                                                          "hsla(358, 71%, 62%, 1)",
+                                                                                          "#FFFFFF",
+                                                                                          "#84BB4C"
+                                                                                      ],
+                                                                           "min_type":  null,
+                                                                           "max_type":  null,
+                                                                           "min_value":  0,
+                                                                           "max_value":  100
+                                                                       }
+                                                                   ],
+                                       "table.pivot_column":  "Выручка",
+                                       "table.cell_column":  "Продаж"
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  69,
+        "name":  "Средний рейтинг товаров",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    ROUND(AVG(product_rating), 2) AS \"Средний рейтинг\"\nFROM analytics.sales;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  70,
+        "name":  "Общее количество отзывов",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    SUM(product_reviews) AS \"Количество отзывов\"\nFROM analytics.sales;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  71,
+        "name":  "Коэффициент корреляции",
+        "description":  null,
+        "display":  "scalar",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    ROUND(\n        CORR(\n            product_rating::double precision,\n            quantity::double precision\n        )::numeric,\n        6\n    ) AS \"Корреляция Пирсона\"\nFROM analytics.sales;"
+                                         }
+                          },
+        "visualization_settings":  {
+
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  72,
+        "name":  "Топ-10 товаров с наивысшим рейтингом",
+        "description":  null,
+        "display":  "table",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    product_name AS \"Товар\",\n    product_category AS \"Категория\",\n    product_brand AS \"Бренд\",\n    avg_rating AS \"Средний рейтинг\",\n    total_reviews AS \"Отзывы\"\nFROM analytics.mart_quality\nORDER BY avg_rating DESC,\n         total_reviews DESC\nLIMIT 10;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "table.column_formatting":  [
+                                                                       {
+                                                                           "columns":  [
+                                                                                           "Средний рейтинг"
+                                                                                       ],
+                                                                           "type":  "range",
+                                                                           "colors":  [
+                                                                                          "white",
+                                                                                          "#88BF4D"
+                                                                                      ],
+                                                                           "min_type":  null,
+                                                                           "max_type":  null,
+                                                                           "min_value":  0,
+                                                                           "max_value":  100
+                                                                       }
+                                                                   ],
+                                       "table.pivot_column":  "Категория",
+                                       "table.cell_column":  "Средний рейтинг"
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  73,
+        "name":  "Топ-10 товаров с наименьшим рейтингом",
+        "description":  null,
+        "display":  "table",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    product_name AS \"Товар\",\n    product_category AS \"Категория\",\n    product_brand AS \"Бренд\",\n    avg_rating AS \"Средний рейтинг\",\n    total_reviews AS \"Отзывы\"\nFROM analytics.mart_quality\nORDER BY avg_rating ASC,\n         total_reviews DESC\nLIMIT 10;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "table.column_formatting":  [
+                                                                       {
+                                                                           "columns":  [
+                                                                                           "Средний рейтинг"
+                                                                                       ],
+                                                                           "type":  "single",
+                                                                           "operator":  "\u003c",
+                                                                           "value":  2,
+                                                                           "color":  "#EF8C8C",
+                                                                           "highlight_row":  false
+                                                                       }
+                                                                   ],
+                                       "table.pivot_column":  "Категория",
+                                       "table.cell_column":  "Средний рейтинг"
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  74,
+        "name":  "Зависимость объёма продаж от рейтинга",
+        "description":  null,
+        "display":  "scatter",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    product_rating AS \"Рейтинг\",\n    quantity AS \"Количество товаров\"\nFROM analytics.sales\nWHERE product_rating IS NOT NULL\n  AND quantity IS NOT NULL;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "graph.dimensions":  [
+                                                                "Рейтинг"
+                                                            ],
+                                       "graph.series_order_dimension":  null,
+                                       "graph.series_order":  null,
+                                       "graph.show_goal":  false,
+                                       "scatter.bubble":  "Количество товаров",
+                                       "graph.x_axis.scale":  "linear",
+                                       "graph.metrics":  [
+                                                             "Количество товаров"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  75,
+        "name":  "Средний объём продаж в зависимости от рейтинга",
+        "description":  null,
+        "display":  "line",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    product_rating AS \"Рейтинг\",\n    ROUND(AVG(quantity), 2) AS \"Средний объём продаж\"\nFROM analytics.sales\nGROUP BY product_rating\nORDER BY product_rating;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "graph.series_order":  null,
+                                       "graph.series_order_dimension":  null,
+                                       "graph.dimensions":  [
+                                                                "Средний объём продаж"
+                                                            ],
+                                       "series_settings":  {
+                                                               "Рейтинг":  {
+                                                                               "color":  "#7172AD"
+                                                                           }
+                                                           },
+                                       "graph.x_axis.scale":  "linear",
+                                       "graph.metrics":  [
+                                                             "Рейтинг"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  76,
+        "name":  "Топ-10 товаров по количеству отзывов",
+        "description":  null,
+        "display":  "row",
+        "dataset_query":  {
+                              "database":  2,
+                              "type":  "native",
+                              "native":  {
+                                             "template-tags":  {
+
+                                                               },
+                                             "query":  "SELECT\n    CONCAT(\n        product_name, \u0027 | \u0027,\n        product_category, \u0027 | \u0027,\n        product_brand\n    ) AS \"Товар\",\n    total_reviews AS \"Количество отзывов\"\nFROM analytics.mart_quality\nORDER BY total_reviews DESC\nLIMIT 10;"
+                                         }
+                          },
+        "visualization_settings":  {
+                                       "graph.dimensions":  [
+                                                                "Товар"
+                                                            ],
+                                       "graph.metrics":  [
+                                                             "Количество отзывов"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    }
+]
